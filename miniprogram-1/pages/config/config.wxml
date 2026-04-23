@@ -1,0 +1,23 @@
+<!--pages/config/config.wxml-->
+<view class="container">
+  <view class="header-tip">⚙️ 滑动调整各组环境边界参数</view>
+  
+  <scroll-view scroll-y class="config-list">
+    <view class="card config-card" wx:for="{{[1,2,3,4,5,6,7,8]}}" wx:key="*this">
+      <view class="c-header">
+        <text class="c-title">对照组 {{item}}</text>
+        <view class="save-btn moss-bg">💾 下发</view>
+      </view>
+      
+      <view class="slider-row">
+        <view class="slider-label">通风频率: <text class="moss-green">4</text> 次/天</view>
+        <slider min="0" max="24" value="4" activeColor="#4A7C59" block-size="16" />
+      </view>
+      
+      <view class="slider-row">
+        <view class="slider-label">单次时长: <text class="moss-green">60</text> 秒</view>
+        <slider min="10" max="600" step="10" value="60" activeColor="#4A7C59" block-size="16" />
+      </view>
+    </view>
+  </scroll-view>
+</view>

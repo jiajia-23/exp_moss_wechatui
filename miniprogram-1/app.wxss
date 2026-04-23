@@ -1,0 +1,16 @@
+/* app.wxss 全局样式 */
+page {
+    background-color: #F8F9FA; /* 冷白底色 */
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
+    color: #333333;
+  }
+  /* 全局复用的极简卡片样式 */
+  .card {
+    background: #FFFFFF;
+    border-radius: 16rpx;
+    padding: 30rpx;
+    margin: 20rpx 30rpx;
+    box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.03); /* 极弱的高级阴影 */
+  }
+  .moss-green { color: #4A7C59; }
+  .moss-bg { background-color: #4A7C59; color: #FFF; }

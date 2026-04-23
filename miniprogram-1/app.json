@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/dashboard/dashboard",
+    "pages/analytics/analytics",
+    "pages/config/config",
+    "pages/logs/logs"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F8F9FA",
+    "navigationBarTitleText": "Moss-AI 控制枢纽",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4A7C59",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/dashboard/dashboard",
+        "text": "控制台"
+      },
+      {
+        "pagePath": "pages/analytics/analytics",
+        "text": "洞察"
+      },
+      {
+        "pagePath": "pages/config/config",
+        "text": "调度"
+      },
+      {
+        "pagePath": "pages/logs/logs",
+        "text": "档案"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,32 @@
+<!--pages/analytics/analytics.wxml-->
+<view class="container">
+  <view class="filter-bar card">
+    <view class="filter-item">🏷️ 组别: 对照组 1 ▾</view>
+    <view class="filter-item">📅 日期: 今日 ▾</view>
+  </view>
+
+  <view class="metrics-row">
+    <view class="metric-box">
+      <view class="m-title">均温</view>
+      <view class="m-value moss-green">25.2°</view>
+    </view>
+    <view class="metric-box">
+      <view class="m-title">均湿</view>
+      <view class="m-value moss-green">68%</view>
+    </view>
+    <view class="metric-box">
+      <view class="m-title">温差</view>
+      <view class="m-value">4.1°</view>
+    </view>
+  </view>
+
+  <view class="card chart-card">
+    <view class="chart-header">
+      <text>📈 24小时温湿度趋势</text>
+      <text class="sync-btn moss-green">⬇️ 同步</text>
+    </view>
+    <view class="chart-placeholder">
+      <text style="color:#aaa; font-size:24rpx;">(折线图表渲染区)</text>
+    </view>
+  </view>
+</view>

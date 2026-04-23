@@ -1,0 +1,22 @@
+<!--logs.wxml-->
+<view class="container">
+  <view class="add-btn-wrap">
+    <button class="add-btn moss-bg">📸 + 新增视觉观测记录</button>
+  </view>
+
+  <view class="timeline">
+    <view class="card log-card">
+      <view class="log-header">
+        <text class="log-date">📅 2026-04-19</text>
+        <text class="log-group moss-green">组 1 (强对流)</text>
+      </view>
+      <view class="log-image-box">
+        <text class="emoji" style="font-size: 60rpx; color: #ccc;">🖼️</text>
+      </view>
+      <view class="log-desc">
+        假根抓取介质稳固，叶状体边缘呈现冷白色调的健康光泽，未见褐变。当前通风频率适配良好。
+      </view>
+    </view>
+  </view>
+</view>
+
