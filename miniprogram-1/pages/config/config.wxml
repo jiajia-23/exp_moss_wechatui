@@ -1,23 +1,148 @@
 <!--pages/config/config.wxml-->
-<view class="container">
-  <view class="header-tip">⚙️ 滑动调整各组环境边界参数</view>
-  
-  <scroll-view scroll-y class="config-list">
-    <view class="card config-card" wx:for="{{[1,2,3,4,5,6,7,8]}}" wx:key="*this">
-      <view class="c-header">
-        <text class="c-title">对照组 {{item}}</text>
-        <view class="save-btn moss-bg">💾 下发</view>
+<view class="page">
+
+  <!-- 顶部状态栏 -->
+  <view class="top-bar">
+    <view class="conn-dot {{connected ? 'online' : 'offline'}}"></view>
+    <text class="conn-label">{{connected ? '已连接 Moss-AI' : '未连接'}}</text>
+    <view class="refresh-btn {{loading ? 'loading' : ''}}" bindtap="loadStatus">
+      {{loading ? '刷新中…' : '↺ 刷新'}}
+    </view>
+  </view>
+
+  <!-- 8组舱室卡片 -->
+  <view class="list">
+    <block wx:for="{{groups}}" wx:key="index">
+      <view class="card">
+
+        <view class="card-header" bindtap="onToggleExpand" data-idx="{{index}}">
+          <text class="card-title">舱室 {{item.index}}</text>
+          <view class="mode-tag {{item.manual ? 'manual-tag' : 'auto-tag'}}">
+            {{item.manual ? '手动' : '自动'}}
+          </view>
+          <text class="expand-arrow">{{expandedIdx === index ? '▲' : '▼'}}</text>
+        </view>
+
+        <!-- 手动/自动 -->
+        <view class="row">
+          <text class="row-label">手动控制</text>
+          <switch checked="{{item.manual}}" color="#4A7C59"
+                  data-idx="{{index}}" bindchange="onManualToggle" />
+        </view>
+
+        <!-- 风扇 -->
+        <view class="row {{item.manual ? '' : 'row-disabled'}}">
+          <view class="row-left">
+            <text class="icon">{{item.fanOn ? '💨' : '▫️'}}</text>
+            <text class="row-label">风扇</text>
+            <text class="state-badge {{item.fanOn ? 'on' : 'off'}}">{{item.fanOn ? 'ON' : 'OFF'}}</text>
+          </view>
+          <switch checked="{{item.fanOn}}" color="#2196F3"
+                  data-idx="{{index}}" bindchange="onFanToggle" />
+        </view>
+
+        <!-- 灯带 -->
+        <view class="row {{item.manual ? '' : 'row-disabled'}}">
+          <view class="row-left">
+            <text class="icon">{{item.lightOn ? '💡' : '⚫'}}</text>
+            <text class="row-label">灯带</text>
+            <text class="state-badge {{item.lightOn ? 'on' : 'off'}}">{{item.lightOn ? 'ON' : 'OFF'}}</text>
+          </view>
+          <switch checked="{{item.lightOn}}" color="#FFC107"
+                  data-idx="{{index}}" bindchange="onLightToggle" />
+        </view>
+
+        <!-- 展开：调度参数 + 告警阈值 -->
+        <view wx:if="{{expandedIdx === index}}" class="schedule-panel">
+          <view class="panel-title">⚙️ 调度参数</view>
+
+          <view class="slider-row">
+            <text class="slider-label">风扇每天次数：{{item.fan_times}}次</text>
+            <slider min="1" max="48" step="1" value="{{item.fan_times}}" show-value
+                    data-idx="{{index}}" data-field="fan_times"
+                    bindchange="onSliderChange" activeColor="#2196F3" />
+          </view>
+          <view class="slider-row">
+            <text class="slider-label">风扇每次时长：{{item.fan_duration}}秒</text>
+            <slider min="5" max="3600" step="5" value="{{item.fan_duration}}" show-value
+                    data-idx="{{index}}" data-field="fan_duration"
+                    bindchange="onSliderChange" activeColor="#2196F3" />
+          </view>
+
+          <view class="slider-row">
+            <text class="slider-label">灯光每天次数：{{item.light_times}}次</text>
+            <slider min="1" max="4" step="1" value="{{item.light_times}}" show-value
+                    data-idx="{{index}}" data-field="light_times"
+                    bindchange="onSliderChange" activeColor="#FFC107" />
+          </view>
+          <view class="slider-row">
+            <text class="slider-label">灯光每次时长：{{item.light_duration}}秒</text>
+            <slider min="600" max="86400" step="600" value="{{item.light_duration}}" show-value
+                    data-idx="{{index}}" data-field="light_duration"
+                    bindchange="onSliderChange" activeColor="#FFC107" />
+          </view>
+
+          <view class="panel-title">🌡️ 告警阈值</view>
+          <view class="slider-row">
+            <text class="slider-label">温度下限：{{item.temp_min}}°C</text>
+            <slider min="-10" max="40" step="1" value="{{item.temp_min}}" show-value
+                    data-idx="{{index}}" data-field="temp_min"
+                    bindchange="onSliderChange" activeColor="#F44336" />
+          </view>
+          <view class="slider-row">
+            <text class="slider-label">温度上限：{{item.temp_max}}°C</text>
+            <slider min="0" max="60" step="1" value="{{item.temp_max}}" show-value
+                    data-idx="{{index}}" data-field="temp_max"
+                    bindchange="onSliderChange" activeColor="#F44336" />
+          </view>
+          <view class="slider-row">
+            <text class="slider-label">湿度下限：{{item.hum_min}}%</text>
+            <slider min="0" max="100" step="1" value="{{item.hum_min}}" show-value
+                    data-idx="{{index}}" data-field="hum_min"
+                    bindchange="onSliderChange" activeColor="#00BCD4" />
+          </view>
+          <view class="slider-row">
+            <text class="slider-label">湿度上限：{{item.hum_max}}%</text>
+            <slider min="0" max="100" step="1" value="{{item.hum_max}}" show-value
+                    data-idx="{{index}}" data-field="hum_max"
+                    bindchange="onSliderChange" activeColor="#00BCD4" />
+          </view>
+
+          <view class="send-btn" bindtap="onSendSchedule" data-idx="{{index}}">
+            下发设置到舱室 {{item.index}}
+          </view>
+        </view>
+
       </view>
-      
-      <view class="slider-row">
-        <view class="slider-label">通风频率: <text class="moss-green">4</text> 次/天</view>
-        <slider min="0" max="24" value="4" activeColor="#4A7C59" block-size="16" />
+    </block>
+
+    <!-- 水泵卡片 -->
+    <view class="card pump-card">
+      <view class="card-header">
+        <text class="card-title">💧 总水泵</text>
+        <text class="state-badge {{pumpOn ? 'on' : 'off'}}">{{pumpOn ? 'ON' : 'OFF'}}</text>
       </view>
-      
-      <view class="slider-row">
-        <view class="slider-label">单次时长: <text class="moss-green">60</text> 秒</view>
-        <slider min="10" max="600" step="10" value="60" activeColor="#4A7C59" block-size="16" />
+      <view class="row">
+        <text class="row-label">开关</text>
+        <switch checked="{{pumpOn}}" color="#2196F3" bindchange="onPumpToggle" />
+      </view>
+      <view class="schedule-panel">
+        <view class="panel-title">⚙️ 水泵调度</view>
+        <view class="slider-row">
+          <text class="slider-label">每天次数：{{pumpTimes}}次</text>
+          <slider min="1" max="24" step="1" value="{{pumpTimes}}" show-value
+                  data-field="pumpTimes" bindchange="onPumpSliderChange" activeColor="#2196F3" />
+        </view>
+        <view class="slider-row">
+          <text class="slider-label">每次时长：{{pumpDuration}}秒</text>
+          <slider min="5" max="300" step="5" value="{{pumpDuration}}" show-value
+                  data-field="pumpDuration" bindchange="onPumpSliderChange" activeColor="#2196F3" />
+        </view>
+        <view class="send-btn" bindtap="onSendPumpSchedule">下发水泵设置</view>
       </view>
     </view>
-  </scroll-view>
+
+    <view style="height:40rpx"></view>
+  </view>
 </view>
+

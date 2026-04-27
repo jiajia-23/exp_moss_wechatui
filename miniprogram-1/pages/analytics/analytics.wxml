@@ -1,32 +1,86 @@
 <!--pages/analytics/analytics.wxml-->
-<view class="container">
-  <view class="filter-bar card">
-    <view class="filter-item">🏷️ 组别: 对照组 1 ▾</view>
-    <view class="filter-item">📅 日期: 今日 ▾</view>
+<view class="page">
+
+  <!-- Tab 切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{tab===0 ? 'active' : ''}}" bindtap="onTabChange" data-tab="0">📈 单组走势</view>
+    <view class="tab-item {{tab===1 ? 'active' : ''}}" bindtap="onTabChange" data-tab="1">📊 横向对比</view>
   </view>
 
-  <view class="metrics-row">
-    <view class="metric-box">
-      <view class="m-title">均温</view>
-      <view class="m-value moss-green">25.2°</view>
-    </view>
-    <view class="metric-box">
-      <view class="m-title">均湿</view>
-      <view class="m-value moss-green">68%</view>
-    </view>
-    <view class="metric-box">
-      <view class="m-title">温差</view>
-      <view class="m-value">4.1°</view>
+  <!-- 刷新按钮 -->
+  <view class="refresh-row">
+    <view class="refresh-btn {{loading ? 'loading' : ''}}" bindtap="fetchData">
+      {{loading ? '加载中…' : '↺ 刷新数据'}}
     </view>
   </view>
 
-  <view class="card chart-card">
-    <view class="chart-header">
-      <text>📈 24小时温湿度趋势</text>
-      <text class="sync-btn moss-green">⬇️ 同步</text>
+  <!-- Tab 0: 单组走势 -->
+  <view class="content" hidden="{{tab!==0}}">
+    <!-- 选择舱室 -->
+    <view class="card">
+      <view class="row-between">
+        <text class="label">选择舱室</text>
+        <picker range="{{[1,2,3,4,5,6,7,8]}}" value="{{selectedGroup}}" bindchange="onGroupChange">
+          <text class="picker-text">舱室 {{selectedGroup+1}} ▾</text>
+        </picker>
+      </view>
     </view>
-    <view class="chart-placeholder">
-      <text style="color:#aaa; font-size:24rpx;">(折线图表渲染区)</text>
+
+    <!-- 统计摘要 -->
+    <view class="card stats-row">
+      <view class="stat-box">
+        <text class="stat-val">{{trendStats.avg}}°C</text>
+        <text class="stat-label">平均温度</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-val hi">{{trendStats.max}}°C</text>
+        <text class="stat-label">最高</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-val lo">{{trendStats.min}}°C</text>
+        <text class="stat-label">最低</text>
+      </view>
     </view>
+
+    <!-- CSS 柱状图 -->
+    <view class="card">
+      <view class="chart-title">
+        📊 温度历史（最近 {{trendBars.length}} 条）
+        <text wx:if="{{historySource}}" class="data-source">{{historySource}}</text>
+      </view>
+      <view wx:if="{{trendBars.length === 0}}" class="empty-tip">暂无历史数据</view>
+      <scroll-view scroll-x class="bar-scroll" wx:if="{{trendBars.length > 0}}">
+        <view class="bar-chart">
+          <block wx:for="{{trendBars}}" wx:key="index">
+            <view class="bar-col">
+              <text class="bar-val">{{item.temp}}</text>
+              <view class="bar-body" style="height:{{item.barH}}rpx;"></view>
+              <text class="bar-label">{{item.label}}</text>
+            </view>
+          </block>
+        </view>
+      </scroll-view>
+    </view>
+    <view style="height:40rpx"></view>
   </view>
+
+  <!-- Tab 1: 横向对比 -->
+  <view class="content" hidden="{{tab!==1}}">
+    <view class="card">
+      <view class="chart-title">🌡️ 当前温度排名（高→低）</view>
+      <view wx:if="{{rankList.length === 0}}" class="empty-tip">暂无数据</view>
+      <block wx:for="{{rankList}}" wx:key="index">
+        <view class="rank-row">
+          <text class="rank-label">舱室 {{item.index}}</text>
+          <view class="rank-bar-wrap">
+            <view class="rank-bar" style="width:{{item.barPct}}%;"></view>
+          </view>
+          <text class="rank-val">{{item.temp}}°C</text>
+          <text class="rank-hum">{{item.hum}}%</text>
+        </view>
+      </block>
+    </view>
+    <view style="height:40rpx"></view>
+  </view>
+
 </view>

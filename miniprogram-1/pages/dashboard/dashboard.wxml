@@ -1,31 +1,31 @@
 <!--pages/dashboard/dashboard.wxml-->
-
 <view class="container">
-  <view class="ctrl-btn" bindtap="syncDataFromDevice">
-    <text class="emoji">⬇️</text> 同步舱室数据
-  </view>
-  
+
   <view class="card status-card">
     <view class="status-header">
       <text class="title">Moss-AI 核心枢纽</text>
-      <text class="status-badge moss-green">🟢 运行中</text>
+      <text class="status-badge {{isOnline ? 'online' : 'offline'}}">{{isOnline ? '● 已连接' : '● 离线'}}</text>
     </view>
-    <view class="runtime">历时: Day 14 | 08:32:15</view>
+    <view class="runtime">最后同步：{{lastSync}}</view>
   </view>
 
-  <view class="control-panel">
-    <view class="ctrl-btn play"><text class="emoji">▶️</text> 开始</view>
-    <view class="ctrl-btn pause"><text class="emoji">⏸️</text> 暂停</view>
-    <view class="ctrl-btn reset"><text class="emoji">🔄</text> 复位</view>
-  </view>
+  <view class="sync-btn" bindtap="syncDataFromDevice">↧ 同步舱室数据</view>
 
   <view class="section-title">📦 舱室矩阵监控</view>
   <view class="grid-container">
-    <view class="grid-item" wx:for="{{[1,2,3,4,5,6,7,8]}}" wx:key="*this">
-      <view class="item-header">组 {{item}}</view>
-      <view class="item-data">🌡️ {{group1Data.temp}}°C</view>
-      <view class="item-data">💧 65%</view>
-      <view class="item-status">🌀 待机</view>
+    <view class="grid-item" wx:for="{{groups}}" wx:key="index">
+      <view class="item-header">
+        <text>组 {{item.index}}</text>
+        <text class="fan-badge {{item.fanOn ? 'fan-on' : 'fan-off'}}">{{item.fanOn ? '风开' : '风关'}}</text>
+        <text class="fan-badge {{item.lightOn ? 'fan-on' : 'fan-off'}}">{{item.lightOn ? '灯亮' : '灯灯'}}</text>
+      </view>
+      <view class="item-data">🌡️ {{item.temp}}</view>
+      <view class="item-data">💧 {{item.hum}}</view>
+      <view class="item-sub">Day {{item.day}} | 最高 {{item.maxTemp}}°C | 最低 {{item.minTemp}}°C</view>
+    </view>
+    <view class="grid-item empty" wx:if="{{groups.length === 0}}">
+      <text class="empty-tip">请点击同步获取数据</text>
     </view>
   </view>
+
 </view>

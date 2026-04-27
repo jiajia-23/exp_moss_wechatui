@@ -1,22 +1,38 @@
-<!--logs.wxml-->
-<view class="container">
-  <view class="add-btn-wrap">
-    <button class="add-btn moss-bg">📸 + 新增视觉观测记录</button>
-  </view>
+<!--pages/logs/logs.wxml-->
+<view class="page">
 
-  <view class="timeline">
-    <view class="card log-card">
-      <view class="log-header">
-        <text class="log-date">📅 2026-04-19</text>
-        <text class="log-group moss-green">组 1 (强对流)</text>
-      </view>
-      <view class="log-image-box">
-        <text class="emoji" style="font-size: 60rpx; color: #ccc;">🖼️</text>
-      </view>
-      <view class="log-desc">
-        假根抓取介质稳固，叶状体边缘呈现冷白色调的健康光泽，未见褐变。当前通风频率适配良好。
-      </view>
+  <view class="top-bar">
+    <view class="conn-dot {{connected ? 'online' : 'offline'}}"></view>
+    <text class="conn-label">设备事件日志</text>
+    <view class="refresh-btn {{loading ? 'loading' : ''}}" bindtap="fetchLogs">
+      {{loading ? '刷新中…' : '↺ 刷新'}}
     </view>
   </view>
-</view>
 
+  <view class="list">
+    <view wx:if="{{events.length === 0}}" class="empty">
+      <text>暂无事件记录</text>
+    </view>
+
+    <block wx:for="{{events}}" wx:key="index">
+      <view class="event-item">
+        <view class="event-left">
+          <text class="event-icon">{{item.icon}}</text>
+        </view>
+        <view class="event-body">
+          <view class="event-title-row">
+            <text class="event-text {{item.color}}">{{item.text}}</text>
+            <text class="event-group">舱室 {{item.group}}</text>
+          </view>
+          <view class="event-sub">
+            <text class="event-time">🕐 {{item.timeStr}}</text>
+            <text class="event-val" wx:if="{{item.value > 0}}">{{item.value}}°C/% </text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view style="height:40rpx"></view>
+  </view>
+
+</view>

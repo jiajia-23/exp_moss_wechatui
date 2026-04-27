@@ -1,9 +1,71 @@
 /* pages/config/config.wxss */
-.header-tip { padding: 30rpx 30rpx 10rpx; font-size: 28rpx; color: #666; }
-.config-list { padding-bottom: 40rpx; }
-.c-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2rpx solid #eee; padding-bottom: 20rpx; margin-bottom: 20rpx; }
-.c-title { font-size: 32rpx; font-weight: bold; }
-.save-btn { font-size: 24rpx; padding: 8rpx 24rpx; border-radius: 8rpx; font-weight: bold; }
+.page { background: #F0F2F5; min-height: 100vh; }
+
+.top-bar {
+  display: flex; align-items: center; padding: 20rpx 30rpx;
+  background: #fff; border-bottom: 1rpx solid #eee;
+}
+.conn-dot { width: 16rpx; height: 16rpx; border-radius: 50%; margin-right: 12rpx; }
+.conn-dot.online { background: #4CAF50; }
+.conn-dot.offline { background: #bbb; }
+.conn-label { flex: 1; font-size: 28rpx; color: #333; }
+.refresh-btn {
+  font-size: 26rpx; color: #4A7C59; padding: 8rpx 20rpx;
+  border: 1rpx solid #4A7C59; border-radius: 20rpx;
+}
+.refresh-btn.loading { color: #999; border-color: #ccc; }
+
+.list { padding: 20rpx 24rpx 0; }
+
+.card {
+  background: #fff; border-radius: 16rpx;
+  padding: 24rpx 28rpx; margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,.06);
+}
+.pump-card { border-left: 6rpx solid #2196F3; }
+
+.card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+.card-title { font-size: 32rpx; font-weight: bold; color: #222; }
+
+.mode-tag {
+  font-size: 22rpx; padding: 4rpx 16rpx; border-radius: 20rpx; font-weight: bold;
+}
+.manual-tag { background: #FFF3CD; color: #856404; }
+.auto-tag   { background: #D4EDDA; color: #155724; }
+
+.row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14rpx 0; border-top: 1rpx solid #F5F5F5;
+}
+.row-left { display: flex; align-items: center; gap: 10rpx; }
+.row-disabled { opacity: 0.4; pointer-events: none; }
+.row-label { font-size: 28rpx; color: #333; }
+.icon { font-size: 30rpx; margin-right: 4rpx; }
+
+.state-badge {
+  font-size: 22rpx; padding: 4rpx 14rpx; border-radius: 20rpx; font-weight: bold;
+}
+.state-badge.on  { background: #D4EDDA; color: #155724; }
+.state-badge.off { background: #F8F9FA; color: #999; }
+
+.expand-arrow { font-size: 24rpx; color: #999; margin-left: 8rpx; }
+
+.schedule-panel {
+  margin-top: 16rpx; padding-top: 16rpx; border-top: 1rpx solid #eee;
+}
+.panel-title {
+  font-size: 26rpx; font-weight: bold; color: #555;
+  margin: 12rpx 0 6rpx;
+}
 .slider-row { margin-bottom: 10rpx; }
-.slider-label { font-size: 26rpx; color: #333; }
-slider { margin: 10rpx 0 20rpx; }
+.slider-label { font-size: 26rpx; color: #444; display: block; margin-bottom: 4rpx; }
+
+.send-btn {
+  margin-top: 18rpx; padding: 18rpx 0; text-align: center;
+  background: #4A7C59; color: #fff; border-radius: 12rpx;
+  font-size: 28rpx; font-weight: bold;
+}
+

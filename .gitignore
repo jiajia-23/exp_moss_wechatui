@@ -1,0 +1,7 @@
+# WeChat miniprogram
+node_modules/
+miniprogram_npm/
+.idea/
+.vscode/
+*.log
+project.private.config.json
